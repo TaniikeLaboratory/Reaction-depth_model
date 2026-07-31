@@ -1,0 +1,87 @@
+{
+  "description": "Independent reaction-depth inference using NNLS from experimental inlet/outlet flows. Only observed carbon species were used for NNLS. Descriptors were loaded from fixed Materials Project descriptor snapshots.",
+  "data_path": "data/catalyst_data.csv",
+  "descriptor_snapshot": {
+    "metal_descriptor_file": "data/MP_metal_descriptor_snapshot_FIXED.csv",
+    "support_descriptor_file": "data/MP_support_descriptor_snapshot_FIXED.csv",
+    "materials_project_api_called": false
+  },
+  "reaction_set": {
+    "selected_reactions": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "reaction_names": [
+      "Rxn 0: OCM to ethane",
+      "Rxn 1: Incomplete oxidation of methane to CO",
+      "Rxn 2: Complete oxidation of methane",
+      "Rxn 3: Oxidative dehydrogenation of ethane",
+      "Rxn 4: Incomplete oxidation of ethylene to CO"
+    ],
+    "reaction_equations": [
+      "4CH4 + O2 -> 2C2H6 + 2H2O",
+      "2CH4 + 3O2 -> 2CO + 4H2O",
+      "CH4 + 2O2 -> CO2 + 2H2O",
+      "2C2H6 + O2 -> 2C2H4 + 2H2O",
+      "C2H4 + 2O2 -> 2CO + 2H2O"
+    ]
+  },
+  "species_order": [
+    "CH4",
+    "O2",
+    "CO",
+    "CO2",
+    "C2H6",
+    "C2H4",
+    "H2",
+    "H2O"
+  ],
+  "observed_species_used_for_nnls": [
+    "CH4",
+    "CO",
+    "CO2",
+    "C2H6",
+    "C2H4"
+  ],
+  "unobserved_species_not_used_for_nnls": [
+    "O2",
+    "H2",
+    "H2O"
+  ],
+  "split": {
+    "split_basis": "Observed C2y(%)",
+    "threshold_yield": 11.5,
+    "train": "90% of low-yield data based on observed C2y",
+    "interpolation_test": "10% of low-yield data based on observed C2y",
+    "extrapolation_test": "all high-yield data based on observed C2y",
+    "seed": 42
+  },
+  "knn_analysis": {
+    "k": 5,
+    "metric": "Euclidean",
+    "normalization": "divided by mean train self-kNN distance in each space",
+    "spaces_computed": [
+      "Yield space",
+      "Input feature space",
+      "Inferred reaction-depth space"
+    ],
+    "spaces_plotted": [
+      "Yield space",
+      "Inferred reaction-depth space"
+    ]
+  },
+  "saved_outputs": {
+    "inferred_xi_tables_saved": false,
+    "raw_distance_table_saved": false,
+    "raw_distance_summary_saved": false,
+    "normalized_distance_table_saved": false,
+    "normalized_distance_summary_saved": true,
+    "figure_saved": true,
+    "normalized_distance_summary_csv": "outputs/Overlap_kNN_Distance_Normalized_Summary_InferredXi_OCM01234_FIXED_DESCRIPTOR.csv",
+    "metadata_json": "outputs/Overlap_kNN_Distance_InferredXi_OCM01234_FIXED_DESCRIPTOR_Metadata.json",
+    "figure_path": "figures/JPCL_Overlap_kNN_Distance_InferredXi_OCM01234_2panel_FIXED_DESCRIPTOR.png"
+  }
+}
