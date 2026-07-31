@@ -1,4 +1,0 @@
-Metric,Column,N_seeds,Mean,Standard_deviation,Mean_plus_minus_SD,Minimum,Maximum,Unit,SD_definition
-Extrapolation MAE,MAE_EX,10,2.055780303478241,0.07255183014028004,2.0558 ± 0.0726,1.9520939588546753,2.1773641109466553,C2-yield percentage points,Sample standard deviation (ddof=1)
-Extrapolation Spearman correlation,Spearman_EX,10,0.5043794607852575,0.03549235677028279,0.5044 ± 0.0355,0.4444447641892174,0.5722933397178372,Dimensionless,Sample standard deviation (ddof=1)
-Extrapolation violation rate,Violation_rate_EX_percent,10,8.571428571428571,1.1702807375193032,8.5714 ± 1.1703,7.090719499478623,10.531803962460897,Percent,Sample standard deviation (ddof=1)
