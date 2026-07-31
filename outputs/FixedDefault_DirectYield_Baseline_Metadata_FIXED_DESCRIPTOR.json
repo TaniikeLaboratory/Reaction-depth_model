@@ -1,0 +1,91 @@
+{
+  "protocol": {
+    "description": "Fixed-default direct-yield baseline comparison. Only standard direct-yield ML models were used. The PyTorch direct-yield MLP was removed. All models used fixed hyperparameters without validation tuning. No high-yield data were used for model selection.",
+    "hyperparameter_tuning": "None",
+    "train": "90% of low-yield data based on observed C2y <= 11.5",
+    "interpolation_test": "10% of low-yield data based on observed C2y <= 11.5",
+    "extrapolation_test": "all high-yield data based on observed C2y > 11.5",
+    "split_basis": "Observed C2y(%)",
+    "threshold_yield": 11.5,
+    "hit_threshold_topk": 15.0,
+    "seed": 42,
+    "mlp_baseline": "Removed"
+  },
+  "descriptor_snapshot": {
+    "metal_descriptor_file": "data/MP_metal_descriptor_snapshot_FIXED.csv",
+    "support_descriptor_file": "data/MP_support_descriptor_snapshot_FIXED.csv",
+    "feature_matrix_file": "Not saved",
+    "feature_scaler_file": "Not saved",
+    "materials_project_api_called": false
+  },
+  "fixed_baseline_params": {
+    "Random forest": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "XGBoost": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0,
+      "random_state": 42,
+      "objective": "reg:squarederror",
+      "n_jobs": -1
+    },
+    "Ridge regression": {
+      "alpha": 1.0
+    },
+    "Polynomial ridge (deg=2)": {
+      "degree": 2,
+      "alpha": 1.0
+    }
+  },
+  "feature_cols": [
+    "Temp",
+    "Total_flow",
+    "Ar_flow",
+    "CH4_flow",
+    "O2_flow",
+    "CT",
+    "M1_mol%",
+    "M2_mol%",
+    "M3_mol%",
+    "Sup_E",
+    "Sup_BG",
+    "Sup_D",
+    "M1_EN",
+    "M1_Rad",
+    "M1_M",
+    "M1_Hf",
+    "Has_M1",
+    "M2_EN",
+    "M2_Rad",
+    "M2_M",
+    "M2_Hf",
+    "Has_M2",
+    "M3_EN",
+    "M3_Rad",
+    "M3_M",
+    "M3_Hf",
+    "Has_M3"
+  ],
+  "model_order": [
+    "Random forest",
+    "XGBoost",
+    "Ridge regression",
+    "Polynomial ridge (deg=2)"
+  ],
+  "saved_outputs": {
+    "comparison_table": "outputs/FixedDefault_DirectYield_Baseline_Comparison_FIXED_DESCRIPTOR.csv",
+    "metadata": "outputs/FixedDefault_DirectYield_Baseline_Metadata_FIXED_DESCRIPTOR.json",
+    "topk_outputs_saved": false,
+    "candidate_lists_saved": false,
+    "feature_snapshots_saved": false
+  }
+}

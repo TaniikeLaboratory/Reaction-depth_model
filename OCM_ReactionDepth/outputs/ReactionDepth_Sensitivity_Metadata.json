@@ -1,0 +1,87 @@
+{
+  "purpose": "Sensitivity analysis addressing reviewer Comment 1.2.",
+  "base_model_script": "src/01_run_reaction_depth_model.py",
+  "analysis_design": "One-factor-at-a-time sensitivity analysis",
+  "threshold_sensitivity": {
+    "tested_values_percent": [
+      10.5,
+      11.5,
+      12.5
+    ],
+    "fixed_C2_product_loss_weight": 5.0
+  },
+  "C2_product_loss_weight_sensitivity": {
+    "tested_values": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "fixed_C2_yield_threshold_percent": 11.5
+  },
+  "reference_condition": {
+    "C2_yield_threshold_percent": 11.5,
+    "C2_product_loss_weight": 5.0
+  },
+  "random_seeds": [
+    42,
+    43,
+    44
+  ],
+  "number_of_seeds_per_condition": 3,
+  "conditions": [
+    {
+      "analysis_type": "Threshold sensitivity",
+      "threshold": 10.5,
+      "c2_weight": 5.0
+    },
+    {
+      "analysis_type": "Reference",
+      "threshold": 11.5,
+      "c2_weight": 5.0
+    },
+    {
+      "analysis_type": "Threshold sensitivity",
+      "threshold": 12.5,
+      "c2_weight": 5.0
+    },
+    {
+      "analysis_type": "C2-loss-weight sensitivity",
+      "threshold": 11.5,
+      "c2_weight": 1.0
+    },
+    {
+      "analysis_type": "C2-loss-weight sensitivity",
+      "threshold": 11.5,
+      "c2_weight": 10.0
+    }
+  ],
+  "fixed_model_hyperparameters": {
+    "hidden_dim": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "epochs": 200,
+    "batch_size": 64,
+    "reaction_set": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "reported_metrics": [
+    "Extrapolation MAE",
+    "Extrapolation Spearman correlation",
+    "Extrapolation violation rate"
+  ],
+  "standard_deviation": {
+    "type": "Sample standard deviation",
+    "ddof": 1
+  },
+  "outputs": {
+    "seedwise_results": "outputs/ReactionDepth_Sensitivity_Seedwise.csv",
+    "aggregated_results": "outputs/ReactionDepth_Sensitivity_Aggregated.csv",
+    "compact_table": "outputs/ReactionDepth_Sensitivity_Compact.csv",
+    "metadata": "outputs/ReactionDepth_Sensitivity_Metadata.json"
+  }
+}

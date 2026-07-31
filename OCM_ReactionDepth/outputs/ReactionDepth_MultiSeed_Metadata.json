@@ -1,0 +1,83 @@
+{
+  "purpose": "Multi-seed robustness analysis addressing reviewer Comment 1.1.",
+  "seed_protocol": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "number_of_seeds": 10,
+    "seed_controls": [
+      "Low-yield TRAIN/INT split",
+      "Neural-network initialization",
+      "DataLoader shuffling"
+    ],
+    "original_seed_included": true
+  },
+  "model_protocol": {
+    "model": "NO-QP fixed-hyperparameter reaction-depth model",
+    "reaction_set": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "reaction_names": [
+      "Rxn 0: OCM to ethane",
+      "Rxn 1: Incomplete oxidation of methane to CO",
+      "Rxn 2: Complete oxidation of methane",
+      "Rxn 3: Oxidative dehydrogenation of ethane",
+      "Rxn 4: Incomplete oxidation of ethylene to CO"
+    ],
+    "reaction_equations": [
+      "4CH4 + O2 -> 2C2H6 + 2H2O",
+      "2CH4 + 3O2 -> 2CO + 4H2O",
+      "CH4 + 2O2 -> CO2 + 2H2O",
+      "2C2H6 + O2 -> 2C2H4 + 2H2O",
+      "C2H4 + 2O2 -> 2CO + 2H2O"
+    ],
+    "threshold_yield": 11.5,
+    "C2_product_loss_weight": 5.0,
+    "epochs": 200,
+    "batch_size": 64,
+    "hidden_dim": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "L1_regularization": false,
+    "L2_regularization": false,
+    "dropout": false
+  },
+  "split_protocol": {
+    "training": "90% of data with observed C2y <= 11.5%",
+    "interpolation_test": "10% of data with observed C2y <= 11.5%",
+    "extrapolation_test": "All data with observed C2y > 11.5%"
+  },
+  "reported_statistics": {
+    "metrics": [
+      "MAE_EX",
+      "Spearman_EX",
+      "Violation_rate_EX_percent"
+    ],
+    "standard_deviation": "Sample standard deviation",
+    "ddof": 1
+  },
+  "descriptor_files": {
+    "metal": "data/MP_metal_descriptor_snapshot_FIXED.csv",
+    "support": "data/MP_support_descriptor_snapshot_FIXED.csv"
+  },
+  "outputs": {
+    "seedwise_metrics": "outputs/ReactionDepth_MultiSeed_SeedwiseMetrics.csv",
+    "aggregated_summary": "outputs/ReactionDepth_MultiSeed_AggregatedSummary.csv",
+    "predictions": "outputs/ReactionDepth_MultiSeed_Predictions.csv",
+    "split_assignments": "outputs/ReactionDepth_MultiSeed_SplitAssignments.csv"
+  },
+  "device": "cpu"
+}

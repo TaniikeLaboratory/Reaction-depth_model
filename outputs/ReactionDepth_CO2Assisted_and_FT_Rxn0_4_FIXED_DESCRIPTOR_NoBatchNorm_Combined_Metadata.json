@@ -1,0 +1,84 @@
+{
+  "description": "Network validity test using fixed descriptor snapshots and NO-QP reaction-depth model without BatchNorm, dropout, L1, or L2.",
+  "data_path": "data/catalyst_data.csv",
+  "networks": {
+    "CO2_assisted_OCM_like_Rxn0_4": {
+      "short_name": "CO2-assisted OCM-like",
+      "reaction_names": [
+        "Rxn 0: CO2-assisted OCM to ethane",
+        "Rxn 1: Incomplete oxidation of methane to CO",
+        "Rxn 2: Complete oxidation of methane",
+        "Rxn 3: CO2-assisted oxidative dehydrogenation of ethane",
+        "Rxn 4: Incomplete oxidation of ethylene to CO"
+      ],
+      "equations": [
+        "2CH4 + CO2 -> C2H6 + CO + H2O",
+        "2CH4 + 3O2 -> 2CO + 4H2O",
+        "CH4 + 2O2 -> CO2 + 2H2O",
+        "C2H6 + CO2 -> C2H4 + CO + H2O",
+        "C2H4 + 2O2 -> 2CO + 2H2O"
+      ]
+    },
+    "Fischer_Tropsch_like_Rxn0_4": {
+      "short_name": "Fischer-Tropsch-like",
+      "reaction_names": [
+        "Rxn 0: Incomplete oxidation of methane to CO and H2",
+        "Rxn 1: Complete oxidation of methane",
+        "Rxn 2: Fischer-Tropsch synthesis to ethylene",
+        "Rxn 3: Fischer-Tropsch synthesis to ethane",
+        "Rxn 4: Incomplete oxidation of ethylene to CO"
+      ],
+      "equations": [
+        "2CH4 + O2 -> 2CO + 4H2",
+        "CH4 + 2O2 -> CO2 + 2H2O",
+        "2CO + 4H2 -> C2H4 + 2H2O",
+        "2CO + 5H2 -> C2H6 + 2H2O",
+        "C2H4 + 2O2 -> 2CO + 2H2O"
+      ]
+    }
+  },
+  "descriptor_snapshot": {
+    "metal_descriptor_file": "data/MP_metal_descriptor_snapshot_FIXED.csv",
+    "support_descriptor_file": "data/MP_support_descriptor_snapshot_FIXED.csv",
+    "feature_matrix_file": "Not saved",
+    "feature_scaler_file": "Not saved",
+    "materials_project_api_called": false
+  },
+  "protocol": {
+    "split_basis": "Observed C2y(%)",
+    "threshold_yield": 11.5,
+    "no_high_yield_tuning": true,
+    "target_carbon_balance_correction": false,
+    "loss_species": [
+      "CH4",
+      "CO",
+      "CO2",
+      "C2H6",
+      "C2H4"
+    ],
+    "batch_norm": false,
+    "dropout": false,
+    "l1_regularization": false,
+    "l2_regularization": false,
+    "seed": 42
+  },
+  "fixed_hyperparameters": {
+    "HIDDEN_DIM": 256,
+    "LEARNING_RATE": 0.001,
+    "WEIGHT_DECAY": 0.0,
+    "EPOCHS": 200,
+    "BATCH_SIZE": 64
+  },
+  "saved_outputs": {
+    "combined_summary": "outputs/ReactionDepth_CO2Assisted_and_FT_Rxn0_4_FIXED_DESCRIPTOR_NoBatchNorm_Combined_Summary.csv",
+    "combined_topk": "Not saved",
+    "combined_final_predictions": "Not saved",
+    "combined_metadata": "outputs/ReactionDepth_CO2Assisted_and_FT_Rxn0_4_FIXED_DESCRIPTOR_NoBatchNorm_Combined_Metadata.json",
+    "feature_snapshots_saved": false,
+    "per_network_summary_saved": false,
+    "per_network_topk_saved": false,
+    "per_network_final_predictions_saved": false,
+    "per_network_metadata_saved": false,
+    "per_network_model_state_saved": false
+  }
+}
